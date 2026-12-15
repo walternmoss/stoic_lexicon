@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stoic Lexicon &amp; Flashcards — A New Stoic Handbook (stoic_lexicon)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <meta name="theme-color" content="#8bb3db" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Stoic Cards" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/lexicon.css" />
+</head>
+<body>
+  <header class="sl-header">
+    <div class="sl-container sl-header-inner">
+      <div>
+        <p class="sl-eyebrow">A New Stoic Handbook &middot; stoic_lexicon</p>
+        <h1 class="sl-title">Stoic Lexicon</h1>
+        <p class="sl-subtitle">Essential Greek and Latin vocabulary for the art of living—organized by domain and Core vs. Expanded scope.</p>
+      </div>
+      <div class="sl-header-actions">
+        <button type="button" id="sl-install-btn" class="sl-btn sl-btn-outline" title="Install Stoic Flashcards on your phone">
+          <img src="./assets/icons/icon.svg" alt="" class="sl-btn-owl" width="18" height="18" />
+          Install App
+        </button>
+        <button type="button" id="sl-open-deck-btn" class="sl-btn sl-btn-primary">
+          <span aria-hidden="true">&#9707;</span> Launch Flashcards (<span id="sl-deck-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sl-container sl-main">
+    <section class="sl-controls" aria-label="Lexicon filters">
+      <div class="sl-controls-top">
+        <div class="sl-tier-group" role="group" aria-label="Lexicon scope">
+          <button type="button" class="sl-pill is-active" data-tier="core" title="Terms whose Stoic meaning is lost in flat English translation">
+            Core Lexicon <span class="sl-pill-hint">(Untranslatable)</span>
+          </button>
+          <button type="button" class="sl-pill" data-tier="all">
+            All Terms <span class="sl-pill-hint">(Core + Expanded)</span>
+          </button>
+          <button type="button" class="sl-pill" data-tier="expanded">
+            Expanded Only
+          </button>
+        </div>
+
+        <div class="sl-search-wrap">
+          <label for="sl-search" class="sl-sr-only">Search terms or definitions</label>
+          <input type="search" id="sl-search" class="sl-search" placeholder="Search term, Greek, or meaning..." />
+        </div>
+      </div>
+
+      <div class="sl-domain-bar" role="group" aria-label="Philosophical domain">
+        <button type="button" class="sl-domain-chip is-active" data-domain="all">All Domains</button>
+        <button type="button" class="sl-domain-chip" data-domain="Psychology & Epistemology">Psychology &amp; Epistemology</button>
+        <button type="button" class="sl-domain-chip" data-domain="Physics & Cosmology">Physics &amp; Cosmology</button>
+        <button type="button" class="sl-domain-chip" data-domain="Ethics & Value Theory">Ethics &amp; Value Theory</button>
+        <button type="button" class="sl-domain-chip" data-domain="Practice & Phrases">Practice &amp; Phrases</button>
+      </div>
+
+      <div class="sl-meta-strip">
+        <span id="sl-results-summary">Showing 0 terms</span>
+        <label class="sl-toggle-label">
+          <input type="checkbox" id="sl-show-nuance-toggle" checked />
+          <span>Show literal gloss &amp; translation notes</span>
+        </label>
+      </div>
+    </section>
+
+    <div id="sl-empty-state" class="sl-empty hidden">
+      <p>No Stoic terms match your current search or domain filter.</p>
+      <button type="button" id="sl-reset-filters-btn" class="sl-btn sl-btn-outline">Reset Filters</button>
+    </div>
+
+    <section id="sl-lexicon-list" class="sl-lexicon-grid" aria-live="polite"></section>
+  </main>
+
+  <div id="sl-deck-overlay" class="sl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sl-deck-title">
+    <div id="sl-deck-shell" class="sl-deck-shell">
+      <div class="sl-deck-topbar">
+        <div class="sl-deck-topbar-left">
+          <span id="sl-deck-title" class="sl-deck-label">Flashcards</span>
+          <span id="sl-card-counter" class="sl-counter-badge">1 / 1</span>
+        </div>
+
+        <div class="sl-deck-topbar-right">
+          <select id="sl-deck-tier-select" class="sl-select-compact" aria-label="Deck scope">
+            <option value="core">Core Deck</option>
+            <option value="all">Core + Expanded</option>
+            <option value="expanded">Expanded Only</option>
+          </select>
+          <button type="button" id="sl-shuffle-btn" class="sl-icon-btn" title="Shuffle deck" aria-label="Shuffle deck">Shuffle</button>
+          <button type="button" id="sl-fullscreen-btn" class="sl-icon-btn" title="Toggle full screen" aria-label="Toggle full screen">Full Screen</button>
+          <button type="button" id="sl-close-deck-btn" class="sl-icon-btn sl-close-btn" title="Close flashcards" aria-label="Close flashcards">&times;</button>
+        </div>
+      </div>
+
+      <div class="sl-stage-area">
+        <div id="sl-flashcard" class="sl-card" tabindex="0" role="button" aria-label="Flashcard. Tap to flip.">
+          <div class="sl-card-inner">
+            <div class="sl-card-face sl-card-front">
+              <div class="sl-card-badges">
+                <span id="sl-card-domain" class="sl-badge">Domain</span>
+                <span id="sl-card-tier" class="sl-badge sl-badge-tier">Core</span>
+              </div>
+              <div class="sl-card-center">
+                <div id="sl-card-translit" class="sl-card-translit"></div>
+                <div id="sl-card-greek" class="sl-card-greek"></div>
+                <div class="sl-card-audio-wrap">
+                  <button type="button" id="sl-card-audio-btn" class="sl-audio-btn" title="Play pronunciation" aria-label="Play pronunciation">
+                    <span class="sl-audio-icon" aria-hidden="true">&#9654;</span>
+                    <span id="sl-card-audio-label">Pronounce</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sl-card-hint">Tap card to flip &middot; Swipe left or right</div>
+            </div>
+
+            <div class="sl-card-face sl-card-back">
+              <div class="sl-card-back-header">
+                <div>
+                  <span id="sl-back-translit" class="sl-back-translit"></span>
+                  <span id="sl-back-greek" class="sl-back-greek"></span>
+                </div>
+                <button type="button" id="sl-back-audio-btn" class="sl-audio-btn sl-audio-btn-sm" title="Play pronunciation" aria-label="Play pronunciation">
+                  <span class="sl-audio-icon" aria-hidden="true">&#9654;</span> Listen
+                </button>
+              </div>
+              <div class="sl-card-center">
+                <p id="sl-card-def" class="sl-card-def"></p>
+              </div>
+              <div class="sl-card-hint">Tap card to flip back</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sl-deck-footer">
+        <button type="button" id="sl-prev-btn" class="sl-btn sl-btn-outline">&larr; Previous</button>
+        <button type="button" id="sl-flip-btn" class="sl-btn sl-btn-primary">Flip Card</button>
+        <button type="button" id="sl-next-btn" class="sl-btn sl-btn-outline">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="sl-install-modal" class="sl-modal">
+    <div class="sl-modal-inner">
+      <div class="sl-modal-head">
+        <div class="sl-modal-title-row">
+          <img src="./assets/icons/icon.svg" alt="Stoic Flashcards Owl Icon" width="44" height="44" class="sl-modal-owl" />
+          <div>
+            <h3>Install Stoic Flashcards</h3>
+            <p class="sl-modal-sub">Save as an offline phone app</p>
+          </div>
+        </div>
+        <button type="button" id="sl-install-close-btn" class="sl-icon-btn sl-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="sl-native-install-box" class="sl-native-install hidden">
+        <p>Your browser supports one-tap installation for full-screen offline study:</p>
+        <button type="button" id="sl-native-install-trigger" class="sl-btn sl-btn-primary">Add Stoic Flashcards Now</button>
+      </div>
+
+      <div class="sl-install-steps">
+        <div class="sl-step-card">
+          <strong>iPhone &amp; iPad (Safari)</strong>
+          <ol>
+            <li>Open this page in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> icon in the toolbar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+          </ol>
+        </div>
+        <div class="sl-step-card">
+          <strong>Android (Chrome)</strong>
+          <ol>
+            <li>Tap the <strong>three-dot menu</strong> in the top-right corner.</li>
+            <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="sl-toast" class="sl-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/lexicon.js"></script>
+</body>
+</html>

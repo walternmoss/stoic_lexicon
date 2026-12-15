@@ -1,0 +1,31 @@
+{
+  "name": "Stoic Flashcards",
+  "short_name": "Stoic Cards",
+  "description": "Offline-ready Stoic lexicon and flashcard deck for A New Stoic Handbook (walternmoss/stoic_lexicon).",
+  "start_url": "./index.html?mode=flashcards",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8bb3db",
+  "theme_color": "#8bb3db",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

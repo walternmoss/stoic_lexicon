@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#8bb3db"/>
+  <!-- Subtle olive sprig on upper left (Athenian tetradrachm motif) -->
+  <g fill="#ffffff" opacity="0.92">
+    <path d="M116 144 C102 122, 82 114, 72 116 C78 132, 96 146, 116 144 Z"/>
+    <path d="M108 176 C90 162, 70 162, 62 168 C74 180, 92 184, 108 176 Z"/>
+    <circle cx="94" cy="112" r="9"/>
+    <path d="M122 124 Q108 158 106 192" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Crescent moon on upper right -->
+  <path d="M406 112 A36 36 0 1 0 434 166 A28 28 0 1 1 406 112 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- Stylized Athenian Owl (Athene noctua) in crisp white -->
+  <g fill="#ffffff">
+    <!-- Body & folded wing -->
+    <path d="M192 228
+             C176 266, 178 326, 206 374
+             L226 426 L246 426 L244 388
+             L268 388 L266 426 L286 426 L306 374
+             C334 326, 336 266, 320 228 Z"/>
+    <!-- Owl head with ear tufts -->
+    <path d="M184 152
+             L174 122 L208 138
+             C236 130, 276 130, 304 138
+             L338 122 L328 152
+             C344 176, 342 212, 318 232
+             C284 252, 228 252, 194 232
+             C170 212, 168 176, 184 152 Z"/>
+  </g>
+  <!-- Concentric Athenian coin eyes & beak cut out in baby blue -->
+  <circle cx="224" cy="184" r="30" fill="#8bb3db"/>
+  <circle cx="288" cy="184" r="30" fill="#8bb3db"/>
+  <circle cx="224" cy="184" r="21" fill="#ffffff"/>
+  <circle cx="288" cy="184" r="21" fill="#ffffff"/>
+  <circle cx="224" cy="184" r="10" fill="#8bb3db"/>
+  <circle cx="288" cy="184" r="10" fill="#8bb3db"/>
+  <!-- Beak -->
+  <polygon points="256,194 246,216 256,226 266,216" fill="#8bb3db"/>
+  <!-- Subtle feather scallops on breast -->
+  <g stroke="#8bb3db" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M222 276 Q236 288 250 276"/>
+    <path d="M262 276 Q276 288 290 276"/>
+    <path d="M214 306 Q232 320 250 306"/>
+    <path d="M262 306 Q280 320 298 306"/>
+    <path d="M224 336 Q240 348 256 336"/>
+    <path d="M256 336 Q272 348 288 336"/>
+  </g>
+</svg>
