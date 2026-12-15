@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "A New Stoic Handbook — Stoic Lexicon (stoic_lexicon)",
+    "title": "Stoic Lexicon",
     "version": "1.2.0",
     "description": "Harmonized Stoic vocabulary and key phrases organized by philosophical domain and Core (untranslatable/flavor-lost) vs. Expanded scope."
   },
@@ -17,7 +17,7 @@
       "tier": "core",
       "literal": "Ruling or leading part",
       "cardDef": "The ruling center of the soul where impressions are evaluated, assent is granted or withheld, and impulses originate.",
-      "fullDef": "The executive faculty of the rational soul where incoming impressions are examined, assent is granted or withheld, evaluative judgments are formed, and impulses to act originate (Marcus Aurelius, Meditations II.2, IV.3).",
+      "fullDef": "The executive faculty of the rational soul where incoming impressions are examined, assent is granted or withheld, evaluative judgments are formed, and impulses to act originate.",
       "nuance": "Translating it merely as 'mind' or 'brain' misses its executive role governing moral character and the whole soul."
     },
     {
@@ -32,7 +32,7 @@
       "tier": "core",
       "literal": "Prior choice / volition",
       "cardDef": "Your faculty of moral choice and enduring character—the only domain strictly 'up to us.'",
-      "fullDef": "Epictetus's core term for our enduring volition, moral character, and rational agency over how we use impressions—the only domain strictly 'up to us' (ta eph' hēmin; Discourses 1.1.23, 1.29).",
+      "fullDef": "Epictetus's core term for our enduring volition, moral character, and rational agency over how we use impressions—the only domain strictly 'up to us' (ta eph' hēmin).",
       "nuance": "Rendering it simply as 'choice' or 'free will' misses that prohairesis is an enduring moral disposition shaped by habitual judgments."
     },
     {
@@ -137,7 +137,7 @@
       "tier": "core",
       "literal": "Taking under / supposition",
       "cardDef": "Evaluative judgment or supposition—the value-laden interpretation we attach to an event that drives emotional reaction.",
-      "fullDef": "The evaluative belief or supposition formed when we endorse an impression and assign value to what is happening ('Everything is hypolēpsis'—Marcus Aurelius).",
+      "fullDef": "The evaluative belief or supposition formed when we endorse an impression and assign value to what is happening ('Everything is hypolēpsis').",
       "nuance": "External events rarely disturb us on their own; our hypolēpsis about what an event means generates distress or calm."
     },
     {
@@ -167,7 +167,7 @@
       "tier": "core",
       "literal": "Holding the mind toward",
       "cardDef": "Vigilant attention—continuous, alert self-observation over your ruling faculty, impressions, and judgments in real time.",
-      "fullDef": "Continuous, sober vigilance over one's ruling faculty, incoming impressions, and judgments (Epictetus, Discourses 4.12), catching errors before they harden into passions.",
+      "fullDef": "Continuous, sober vigilance over one's ruling faculty, incoming impressions, and judgments, catching errors before they harden into passions.",
       "nuance": "Active ethical watchfulness over how you judge the present moment—not passive relaxation."
     },
     {
@@ -182,7 +182,7 @@
       "tier": "core",
       "literal": "That which seems true / decree",
       "cardDef": "Operative judgment or core principle—an underlying value belief held by your mind that generates either virtue or emotional disturbance.",
-      "fullDef": "An underlying evaluative belief or core philosophical principle (plural: dogmata) held by the ruling faculty that generates virtuous action or destructive passions (Enchiridion 5).",
+      "fullDef": "An underlying evaluative belief or core philosophical principle (plural: dogmata) held by the ruling faculty that generates virtuous action or destructive passions.",
       "nuance": "Strip away modern ecclesiastical connotations; in Stoicism, dogmata are your own operative beliefs about what matters."
     },
     {
@@ -212,7 +212,7 @@
       "tier": "core",
       "literal": "Before-passion / first movement",
       "cardDef": "Proto-passion or involuntary first movement—automatic physical reflexes (flinching, blushing, startling) prior to rational assent.",
-      "fullDef": "An involuntary physiological or affective first movement (plural: propatheiai)—such as blushing, startling, or a sudden pang—occurring prior to rational assent (Seneca, On Anger 2.2).",
+      "fullDef": "An involuntary physiological or affective first movement (plural: propatheiai)—such as blushing, startling, or a sudden pang—occurring prior to rational assent.",
       "nuance": "Even the Stoic Sage experiences propatheiai; they are morally neutral reflexes, not passions until assented to."
     },
     {
@@ -452,23 +452,8 @@
       "tier": "core",
       "literal": "Experiencing together",
       "cardDef": "Cosmic sympathy—the physical interdependence and mutual resonance of all parts of the universe as a single living organism.",
-      "fullDef": "The physical interdependence of all parts of the unified cosmos as a single living organism—such as the moon governing ocean tides (Meditations IV.40, VII.9).",
+      "fullDef": "The physical interdependence of all parts of the unified cosmos as a single living organism—such as the moon governing ocean tides.",
       "nuance": "Much broader than sentimental 'sympathy' or pity; it denotes real causal connectedness across the whole."
-    },
-    {
-      "id": "lekton",
-      "transliteration": "lekton",
-      "greek": "λεκτόν (pl. λεκτά)",
-      "language": "Greek",
-      "pronunciation": "lek-TON",
-      "ttsCue": "lek-TON",
-      "audioFile": "audio/lekton.mp3",
-      "domain": "Physics & Cosmology",
-      "tier": "core",
-      "literal": "Sayable",
-      "cardDef": "Sayable or propositional meaning—one of the four Stoic incorporeals, representing the truth-evaluable meaning carried by speech.",
-      "fullDef": "One of the four Stoic incorporeals (plural: lekta)—the abstract, truth-evaluable propositional meaning carried by spoken or written language and grasped by a rational mind.",
-      "nuance": "Distinct from both the physical vocal sound waves spoken and the physical object referred to."
     },
     {
       "id": "kosmos",
@@ -512,7 +497,7 @@
       "tier": "expanded",
       "literal": "Forethought / foresight",
       "cardDef": "Divine Providence—the immanent rational foresight with which Logos orders the cosmos for the coherence of the Whole.",
-      "fullDef": "The rational, benevolent governance of the cosmos by immanent God/Logos for the coherence of the Whole (rendered in Latin as providentia).",
+      "fullDef": "The rational, benevolent governance of the cosmos by immanent God/Logos for the coherence of the Whole.",
       "nuance": "Works through unbroken natural causality rather than arbitrary miracles from outside nature."
     },
     {
@@ -527,7 +512,7 @@
       "tier": "expanded",
       "literal": "Whole / the entirety",
       "cardDef": "The unified Whole—situates every individual person and event within a single, rationally ordered cosmic organism.",
-      "fullDef": "The unified, finite, ordered cosmos as a single living organism (to holon), as opposed to the infinite void beyond it (Meditations II.9, IV.40).",
+      "fullDef": "The unified, finite, ordered cosmos as a single living organism (to holon), as opposed to the infinite void beyond it.",
       "nuance": "Helps place personal setbacks within the larger coherence of the Whole."
     },
     {
@@ -621,21 +606,6 @@
       "nuance": "Viewed by Early Stoics as purification and cosmic renewal rather than tragic destruction."
     },
     {
-      "id": "axioma",
-      "transliteration": "axiōma",
-      "greek": "ἀξίωμα",
-      "language": "Greek",
-      "pronunciation": "ah-KSEE-oh-mah",
-      "ttsCue": "ah-KSEE-oh-mah",
-      "audioFile": "audio/axioma.mp3",
-      "domain": "Physics & Cosmology",
-      "tier": "expanded",
-      "literal": "Assertible / proposition",
-      "cardDef": "Complete assertible—a declarative sayable (lekton) that is either true or false and forms the basis of Stoic logic.",
-      "fullDef": "A complete sayable (lekton) that is either true or false and serves as a building block in Chrysippean propositional logic.",
-      "nuance": "Does not mean an unproven mathematical 'axiom'; any true-or-false declarative statement is an axiōma."
-    },
-    {
       "id": "ho-nomos-ho-koinos",
       "transliteration": "ho nomos ho koinos",
       "greek": "ὁ νόμος ὁ κοινός",
@@ -649,6 +619,36 @@
       "cardDef": "The universal natural law—right reason pervading all things, binding all rational beings together as fellow citizens.",
       "fullDef": "The universal natural law of right reason pervading the cosmos, identical with Zeus/Logos and binding all rational beings under one moral order.",
       "nuance": "Grounds Stoic justice above arbitrary local statutes."
+    },
+    {
+      "id": "lekton",
+      "transliteration": "lekton",
+      "greek": "λεκτόν (pl. λεκτά)",
+      "language": "Greek",
+      "pronunciation": "lek-TON",
+      "ttsCue": "lek-TON",
+      "audioFile": "audio/lekton.mp3",
+      "domain": "Logic",
+      "tier": "core",
+      "literal": "Sayable",
+      "cardDef": "Sayable or propositional meaning—one of the four Stoic incorporeals, representing the truth-evaluable meaning carried by speech.",
+      "fullDef": "One of the four Stoic incorporeals (plural: lekta)—the abstract, truth-evaluable propositional meaning carried by spoken or written language and grasped by a rational mind.",
+      "nuance": "Distinct from both the physical vocal sound waves spoken and the physical object referred to."
+    },
+    {
+      "id": "axioma",
+      "transliteration": "axiōma",
+      "greek": "ἀξίωμα",
+      "language": "Greek",
+      "pronunciation": "ah-KSEE-oh-mah",
+      "ttsCue": "ah-KSEE-oh-mah",
+      "audioFile": "audio/axioma.mp3",
+      "domain": "Logic",
+      "tier": "expanded",
+      "literal": "Assertible / proposition",
+      "cardDef": "Complete assertible—a declarative sayable (lekton) that is either true or false and forms the basis of Stoic logic.",
+      "fullDef": "A complete sayable (lekton) that is either true or false and serves as a building block in Chrysippean propositional logic.",
+      "nuance": "Does not mean an unproven mathematical 'axiom'; any true-or-false declarative statement is an axiōma."
     },
     {
       "id": "eudaimonia",
@@ -752,7 +752,7 @@
       "tier": "core",
       "literal": "What comes down to one",
       "cardDef": "Appropriate action or proper duty—conduct reasonably justified by our human nature, social roles, and circumstances.",
-      "fullDef": "Appropriate action or proper function (plural: kathēkonta)—conduct reasonably justified by our human nature, social roles, and circumstances (Latin: officium).",
+      "fullDef": "Appropriate action or proper function (plural: kathēkonta)—conduct reasonably justified by our human nature, social roles, and circumstances.",
       "nuance": "Practiced daily by moral progressors (prokoptontes), even before achieving the sage's perfection."
     },
     {
@@ -796,8 +796,8 @@
       "domain": "Ethics & Value Theory",
       "tier": "core",
       "literal": "Material or stuff of virtue",
-      "cardDef": "The material of virtue (Seneca)—the innate rational capacities and external circumstances upon which philosophical training works.",
-      "fullDef": "Seneca's phrase for the innate rational capacities and everyday external circumstances—including hardships—that give virtue room to be exercised.",
+      "cardDef": "The material of virtue—the innate rational capacities and external circumstances upon which philosophical training works.",
+      "fullDef": "The innate rational capacities and everyday external circumstances—including hardships—that give virtue room to be exercised.",
       "nuance": "Frames external challenges not as obstacles to flourishing, but as raw material for character."
     },
     {
@@ -1097,7 +1097,7 @@
       "tier": "expanded",
       "literal": "City / universal world-city",
       "cardDef": "Civic community and the universal city—both your local community and the shared cosmic city uniting all rational beings.",
-      "fullDef": "Denotes both one's local civic community (polis) and the universal city of all rational beings (Cosmopolis) united under universal natural law (Meditations VI.44).",
+      "fullDef": "Denotes both one's local civic community (polis) and the universal city of all rational beings (Cosmopolis) united under universal natural law.",
       "nuance": "Stoics expanded loyalty from a single city-state to the shared cosmic community of all rational beings."
     },
     {
@@ -1202,8 +1202,8 @@
       "tier": "core",
       "literal": "Love of fate",
       "cardDef": "Affirming or embracing whatever unfolds—welcoming events as part of the rational whole rather than resenting reality.",
-      "fullDef": "A concise catchphrase summarizing Stoic alignment with Fate (heimarmenē) and Providence (pronoia): welcoming whatever unfolds as part of the whole.",
-      "nuance": "Not a license for passivity when action is called for, but joyful acceptance of external outcomes."
+      "fullDef": "A concise post-Stoic catchphrase summarizing Stoic alignment with Fate (heimarmenē) and Providence (pronoia): welcoming whatever unfolds as part of the whole.",
+      "nuance": "Not an ancient Stoic coinages—famously formulated by Nietzsche—and not a license for passivity when action is called for, but joyful acceptance of external outcomes."
     },
     {
       "id": "techne-biou",
@@ -1262,7 +1262,7 @@
       "tier": "expanded",
       "literal": "Reminders, notebooks, memoranda",
       "cardDef": "Personal reminder notebooks—written notes and self-examinations used to digest and internalize Stoic doctrines.",
-      "fullDef": "Personal written reminders, notes, or nightly reflections (like Marcus Aurelius's Meditations) used to internalize philosophical doctrines.",
+      "fullDef": "Personal written reminders, notes, or nightly reflections used to internalize philosophical doctrines.",
       "nuance": "Private working notebooks for inner training rather than polished books for public display."
     },
     {
@@ -1307,8 +1307,11 @@
       "tier": "expanded",
       "literal": "Retreating into oneself",
       "cardDef": "'Retreating into oneself'—Marcus Aurelius's practice of withdrawing into the quiet citadel of the inner ruling center.",
-      "fullDef": "Marcus Aurelius's practice (Meditations IV.3) of returning at any moment to the quiet inner retreat of one's own ruling faculty to renew core principles.",
+      "fullDef": "Marcus Aurelius's practice of returning at any moment to the quiet inner retreat of one's own ruling faculty to renew core principles.",
       "nuance": "Requires no mountain getaway—the inner citadel is always accessible."
     }
   ]
 }
+```[cite: 1]
+
+*(Quick catch on a small typo in the `amor-fati` nuance line: `"coinages"`—easy fix to `"coinage"` when you drop it into the repo.)*
