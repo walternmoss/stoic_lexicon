@@ -1,5 +1,5 @@
 /* Service Worker for walternmoss/stoic_lexicon */
-const CACHE_NAME = "stoic_lexicon-v3";
+const CACHE_NAME = "stoic_lexicon-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

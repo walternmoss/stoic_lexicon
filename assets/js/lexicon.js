@@ -5,10 +5,10 @@
     allTerms: [],
     filteredTerms: [],
     deckTerms: [],
-    tier: "core",      // "core" | "all" | "expanded"
-    domain: "all",     // "all" or specific domain
+    expandedIds: new Set(),
+    tier: "core",
+    domain: "all",
     query: "",
-    showNuance: true,
     cardIndex: 0,
     isFlipped: false,
     isFullscreen: false
@@ -24,7 +24,6 @@
     resultsSummary: document.getElementById("sl-results-summary"),
     deckCount: document.getElementById("sl-deck-count"),
     search: document.getElementById("sl-search"),
-    nuanceToggle: document.getElementById("sl-show-nuance-toggle"),
     tierPills: document.querySelectorAll(".sl-pill"),
     domainChips: document.querySelectorAll(".sl-domain-chip"),
     resetBtn: document.getElementById("sl-reset-filters-btn"),
@@ -136,16 +135,18 @@
 
   function applyFilters() {
     state.filteredTerms = state.allTerms.filter((t) => matchesFilters(t));
-    els.deckCount.textContent = state.filteredTerms.length;
+    if (els.deckCount) els.deckCount.textContent = state.filteredTerms.length;
     const scopeLabel =
       state.tier === "core"
         ? "Core"
         : state.tier === "expanded"
         ? "Expanded"
         : "Core + Expanded";
-    els.resultsSummary.textContent = `Showing ${state.filteredTerms.length} ${scopeLabel} term${
-      state.filteredTerms.length === 1 ? "" : "s"
-    }`;
+    if (els.resultsSummary) {
+      els.resultsSummary.textContent = `Showing ${state.filteredTerms.length} ${scopeLabel} term${
+        state.filteredTerms.length === 1 ? "" : "s"
+      }`;
+    }
     renderLexicon();
   }
 
@@ -159,42 +160,61 @@
 
     els.list.innerHTML = state.filteredTerms
       .map((term) => {
+        const isOpen = state.expandedIds.has(term.id);
         const tierBadgeClass =
           term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
         const tierLabel = term.tier === "core" ? "Core" : "Expanded";
-        const extraBlock = state.showNuance
-          ? `<div class="sl-entry-extra">
-              <p><strong>Literal:</strong> ${escapeHtml(term.literal)} &middot; <em>${escapeHtml(term.pronunciation)}</em></p>
-              <p><strong>Stoic Nuance:</strong> ${escapeHtml(term.nuance)}</p>
-              <button type="button" class="sl-audio-btn sl-entry-audio-btn" data-audio-id="${escapeHtml(term.id)}">
-                <span aria-hidden="true">&#9654;</span> Pronounce
-              </button>
-            </div>`
-          : "";
 
         return `
-          <article class="sl-entry">
-            <div class="sl-entry-head">
-              <div>
-                <h2 class="sl-entry-translit">${escapeHtml(term.transliteration)}</h2>
-                <div class="sl-entry-greek">${escapeHtml(term.greek)}</div>
-              </div>
-              <div class="sl-entry-badges">
+          <article class="sl-row${isOpen ? " is-open" : ""}">
+            <button
+              type="button"
+              class="sl-row-trigger"
+              aria-expanded="${isOpen}"
+              data-expand-id="${escapeHtml(term.id)}"
+            >
+              <span class="sl-row-translit">${escapeHtml(term.transliteration)}</span>
+              <span class="sl-row-greek">${escapeHtml(term.greek)}</span>
+              <span class="sl-row-literal">${escapeHtml(term.literal)}</span>
+              <button
+                type="button"
+                class="sl-audio-btn sl-audio-btn-sm"
+                data-audio-id="${escapeHtml(term.id)}"
+                title="Play pronunciation"
+                aria-label="Play pronunciation for ${escapeHtml(term.transliteration)}"
+              >
+                <span aria-hidden="true">&#9654;</span> Pronounce
+              </button>
+              <span class="sl-row-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="sl-row-panel${isOpen ? "" : " hidden"}">
+              <div class="sl-row-meta">
                 <span class="${tierBadgeClass}">${tierLabel}</span>
                 <span class="sl-badge">${escapeHtml(term.domain)}</span>
+                <span class="sl-row-phonetic">Guide: ${escapeHtml(term.pronunciation)}</span>
               </div>
+              <p class="sl-row-def">${escapeHtml(term.fullDef)}</p>
+              <p class="sl-row-nuance"><strong>Stoic Nuance:</strong> ${escapeHtml(term.nuance)}</p>
             </div>
-            <p class="sl-entry-def">${escapeHtml(term.fullDef)}</p>
-            ${extraBlock}
           </article>
         `;
       })
       .join("");
   }
 
-  // Flashcard Deck Logic
+  function toggleRowExpand(termId) {
+    if (state.expandedIds.has(termId)) {
+      state.expandedIds.delete(termId);
+    } else {
+      state.expandedIds.add(termId);
+    }
+    renderLexicon();
+  }
+
   function openDeck() {
-    els.deckTierSelect.value = state.tier;
+    if (!els.overlay || !els.card) return;
+    if (els.deckTierSelect) els.deckTierSelect.value = state.tier;
     state.deckTerms = state.filteredTerms.length
       ? [...state.filteredTerms]
       : state.allTerms.filter((t) => t.tier === "core");
@@ -207,13 +227,14 @@
   }
 
   function closeDeck() {
+    if (!els.overlay) return;
     stopAudio();
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
     state.isFullscreen = false;
     els.overlay.classList.remove("is-fullscreen");
-    els.fullscreenBtn.textContent = "Full Screen";
+    if (els.fullscreenBtn) els.fullscreenBtn.textContent = "Full Screen";
     els.overlay.classList.add("hidden");
     document.body.style.overflow = "";
   }
@@ -245,26 +266,27 @@
   }
 
   function renderCard() {
-    if (!state.deckTerms.length) return;
+    if (!state.deckTerms.length || !els.card) return;
     const term = state.deckTerms[state.cardIndex];
     els.card.classList.toggle("is-flipped", state.isFlipped);
-    els.cardCounter.textContent = `${state.cardIndex + 1} / ${state.deckTerms.length}`;
-    els.cardDomain.textContent = term.domain;
-    els.cardTier.textContent = term.tier === "core" ? "Core" : "Expanded";
-    els.cardTier.className =
-      term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
+    if (els.cardCounter) els.cardCounter.textContent = `${state.cardIndex + 1} / ${state.deckTerms.length}`;
+    if (els.cardDomain) els.cardDomain.textContent = term.domain;
+    if (els.cardTier) {
+      els.cardTier.textContent = term.tier === "core" ? "Core" : "Expanded";
+      els.cardTier.className =
+        term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
+    }
 
-    // Front: Transliteration primary, Greek/Latin label below
-    els.cardTranslit.textContent = term.transliteration;
-    els.cardGreek.textContent = term.greek;
+    if (els.cardTranslit) els.cardTranslit.textContent = term.transliteration;
+    if (els.cardGreek) els.cardGreek.textContent = term.greek;
 
-    // Back: Header + concise Stoic definition
-    els.backTranslit.textContent = term.transliteration;
-    els.backGreek.textContent = term.greek;
-    els.cardDef.textContent = term.cardDef;
+    if (els.backTranslit) els.backTranslit.textContent = term.transliteration;
+    if (els.backGreek) els.backGreek.textContent = term.greek;
+    if (els.cardDef) els.cardDef.textContent = term.cardDef;
   }
 
   function flipCard() {
+    if (!els.card) return;
     state.isFlipped = !state.isFlipped;
     els.card.classList.toggle("is-flipped", state.isFlipped);
   }
@@ -286,10 +308,13 @@
   }
 
   function toggleFullscreen() {
+    if (!els.overlay || !els.shell) return;
     const wantsFullscreen = !state.isFullscreen;
     state.isFullscreen = wantsFullscreen;
     els.overlay.classList.toggle("is-fullscreen", wantsFullscreen);
-    els.fullscreenBtn.textContent = wantsFullscreen ? "Exit Full Screen" : "Full Screen";
+    if (els.fullscreenBtn) {
+      els.fullscreenBtn.textContent = wantsFullscreen ? "Exit Full Screen" : "Full Screen";
+    }
 
     if (wantsFullscreen && els.shell.requestFullscreen && !document.fullscreenElement) {
       els.shell.requestFullscreen().catch(() => {});
@@ -298,57 +323,69 @@
     }
   }
 
-  // Touch swipe handling for phone navigation
   let touchStartX = 0;
   let touchStartY = 0;
   let swiped = false;
 
-  els.card.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-    swiped = false;
-  }, { passive: true });
-
-  els.card.addEventListener("touchend", (e) => {
-    if (!e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      swiped = true;
-      if (dx < 0) nextCard();
-      else prevCard();
-    }
-  }, { passive: true });
-
-  els.card.addEventListener("click", (e) => {
-    if (e.target.closest(".sl-audio-btn")) return;
-    if (swiped) {
+  if (els.card) {
+    els.card.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
       swiped = false;
-      return;
-    }
-    flipCard();
-  });
+    }, { passive: true });
 
-  // Audio button listeners (prevent card flip when tapping Pronounce)
-  els.cardAudioBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    playTermAudio(state.deckTerms[state.cardIndex], els.cardAudioBtn);
-  });
+    els.card.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        swiped = true;
+        if (dx < 0) nextCard();
+        else prevCard();
+      }
+    }, { passive: true });
 
-  els.backAudioBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    playTermAudio(state.deckTerms[state.cardIndex], els.backAudioBtn);
-  });
+    els.card.addEventListener("click", (e) => {
+      if (e.target.closest(".sl-audio-btn")) return;
+      if (swiped) {
+        swiped = false;
+        return;
+      }
+      flipCard();
+    });
+  }
 
-  els.list.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-audio-id]");
-    if (!btn) return;
-    const term = state.allTerms.find((t) => t.id === btn.dataset.audioId);
-    playTermAudio(term, btn);
-  });
+  if (els.cardAudioBtn) {
+    els.cardAudioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playTermAudio(state.deckTerms[state.cardIndex], els.cardAudioBtn);
+    });
+  }
 
-  // Filter & navigation bindings
+  if (els.backAudioBtn) {
+    els.backAudioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playTermAudio(state.deckTerms[state.cardIndex], els.backAudioBtn);
+    });
+  }
+
+  if (els.list) {
+    els.list.addEventListener("click", (e) => {
+      const audioBtn = e.target.closest("[data-audio-id]");
+      if (audioBtn) {
+        e.stopPropagation();
+        const term = state.allTerms.find((t) => t.id === audioBtn.dataset.audioId);
+        playTermAudio(term, audioBtn);
+        return;
+      }
+      const trigger = e.target.closest("[data-expand-id]");
+      if (trigger) {
+        toggleRowExpand(trigger.dataset.expandId);
+      }
+    });
+  }
+
   els.tierPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       state.tier = pill.dataset.tier;
@@ -365,49 +402,50 @@
     });
   });
 
-  els.search.addEventListener("input", (e) => {
-    state.query = e.target.value.trim();
-    applyFilters();
-  });
+  if (els.search) {
+    els.search.addEventListener("input", (e) => {
+      state.query = e.target.value.trim();
+      applyFilters();
+    });
+  }
 
-  els.nuanceToggle.addEventListener("change", (e) => {
-    state.showNuance = e.target.checked;
-    renderLexicon();
-  });
+  if (els.resetBtn) {
+    els.resetBtn.addEventListener("click", () => {
+      state.tier = "core";
+      state.domain = "all";
+      state.query = "";
+      if (els.search) els.search.value = "";
+      els.tierPills.forEach((p) => p.classList.toggle("is-active", p.dataset.tier === "core"));
+      els.domainChips.forEach((c) => c.classList.toggle("is-active", c.dataset.domain === "all"));
+      applyFilters();
+    });
+  }
 
-  els.resetBtn.addEventListener("click", () => {
-    state.tier = "core";
-    state.domain = "all";
-    state.query = "";
-    els.search.value = "";
-    els.tierPills.forEach((p) => p.classList.toggle("is-active", p.dataset.tier === "core"));
-    els.domainChips.forEach((c) => c.classList.toggle("is-active", c.dataset.domain === "all"));
-    applyFilters();
-  });
+  if (els.openDeckBtn) els.openDeckBtn.addEventListener("click", openDeck);
+  if (els.closeDeckBtn) els.closeDeckBtn.addEventListener("click", closeDeck);
+  if (els.deckTierSelect) els.deckTierSelect.addEventListener("change", (e) => updateDeckScope(e.target.value));
+  if (els.shuffleBtn) els.shuffleBtn.addEventListener("click", shuffleDeck);
+  if (els.fullscreenBtn) els.fullscreenBtn.addEventListener("click", toggleFullscreen);
+  if (els.flipBtn) els.flipBtn.addEventListener("click", flipCard);
+  if (els.nextBtn) els.nextBtn.addEventListener("click", nextCard);
+  if (els.prevBtn) els.prevBtn.addEventListener("click", prevCard);
 
-  els.openDeckBtn.addEventListener("click", openDeck);
-  els.closeDeckBtn.addEventListener("click", closeDeck);
-  els.deckTierSelect.addEventListener("change", (e) => updateDeckScope(e.target.value));
-  els.shuffleBtn.addEventListener("click", shuffleDeck);
-  els.fullscreenBtn.addEventListener("click", toggleFullscreen);
-  els.flipBtn.addEventListener("click", flipCard);
-  els.nextBtn.addEventListener("click", nextCard);
-  els.prevBtn.addEventListener("click", prevCard);
-
-  els.overlay.addEventListener("click", (e) => {
-    if (e.target === els.overlay) closeDeck();
-  });
+  if (els.overlay) {
+    els.overlay.addEventListener("click", (e) => {
+      if (e.target === els.overlay) closeDeck();
+    });
+  }
 
   document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && state.isFullscreen) {
+    if (!document.fullscreenElement && state.isFullscreen && els.overlay) {
       state.isFullscreen = false;
       els.overlay.classList.remove("is-fullscreen");
-      els.fullscreenBtn.textContent = "Full Screen";
+      if (els.fullscreenBtn) els.fullscreenBtn.textContent = "Full Screen";
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (els.overlay.classList.contains("hidden")) return;
+    if (!els.overlay || els.overlay.classList.contains("hidden")) return;
     if (e.key === "Escape") closeDeck();
     else if (e.key === " " || e.key === "Enter") {
       if (
@@ -422,7 +460,6 @@
     else if (e.key === "ArrowLeft") prevCard();
   });
 
-  // PWA Service Worker & Install Prompt
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -453,12 +490,11 @@
       deferredInstallPrompt.prompt();
       await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
-      els.nativeInstallBox.classList.add("hidden");
-      els.installModal.close();
+      if (els.nativeInstallBox) els.nativeInstallBox.classList.add("hidden");
+      if (els.installModal) els.installModal.close();
     });
   }
 
-  // Load data & auto-open flashcards when launched from installed PWA icon (?mode=flashcards)
   fetch(DATA_URL)
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -473,6 +509,8 @@
       }
     })
     .catch((err) => {
-      els.list.innerHTML = `<div class="sl-empty"><p>Could not load lexicon data (${escapeHtml(err.message)}). If opening locally, serve via a local HTTP server or GitHub Pages.</p></div>`;
+      if (els.list) {
+        els.list.innerHTML = `<div class="sl-empty"><p>Could not load lexicon data (${escapeHtml(err.message)}). If opening locally, serve via a local HTTP server or GitHub Pages.</p></div>`;
+      }
     });
 })();

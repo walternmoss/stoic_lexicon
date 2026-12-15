@@ -28,7 +28,7 @@ body {
   font-family: var(--sl-font-sans);
   background: var(--sl-bg);
   color: var(--sl-ink);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -50,7 +50,6 @@ body {
   padding: 0 1.15rem;
 }
 
-/* Header */
 .sl-header {
   background: var(--sl-surface);
   border-bottom: 1px solid var(--sl-border);
@@ -100,7 +99,6 @@ body {
   max-width: 580px;
 }
 
-/* Buttons */
 .sl-btn {
   display: inline-flex;
   align-items: center;
@@ -139,7 +137,6 @@ body {
   background: var(--sl-surface-alt);
 }
 
-/* Audio Pronunciation Button */
 .sl-card-audio-wrap {
   margin-top: 1.05rem;
 }
@@ -147,16 +144,17 @@ body {
 .sl-audio-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.9rem;
+  gap: 0.38rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   border: 1px solid #b8d0e8;
   background: var(--sl-owl-blue-soft);
   color: #264869;
   font-family: var(--sl-font-sans);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
@@ -179,13 +177,6 @@ body {
   font-size: 0.76rem;
 }
 
-.sl-entry-audio-btn {
-  margin-top: 0.35rem;
-  padding: 0.22rem 0.62rem;
-  font-size: 0.75rem;
-}
-
-/* Controls */
 .sl-main {
   padding-top: 1.35rem;
   padding-bottom: 3rem;
@@ -197,7 +188,7 @@ body {
   border-radius: var(--sl-radius);
   padding: 1rem 1.1rem;
   box-shadow: var(--sl-shadow);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.15rem;
 }
 
 .sl-controls-top {
@@ -297,60 +288,119 @@ body {
   color: var(--sl-ink-muted);
 }
 
-.sl-toggle-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-/* Lexicon Cards */
-.sl-lexicon-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 0.95rem;
-}
-
-.sl-entry {
-  background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
-  border-radius: var(--sl-radius);
-  padding: 1.05rem 1.15rem;
+/* Horizontal Lexicon Rows */
+.sl-lexicon-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  box-shadow: 0 2px 8px rgba(31, 36, 33, 0.04);
-}
-
-.sl-entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   gap: 0.5rem;
 }
 
-.sl-entry-translit {
-  margin: 0;
+.sl-row {
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sl-row:hover {
+  border-color: #c5beb1;
+  box-shadow: 0 3px 10px rgba(31, 36, 33, 0.05);
+}
+
+.sl-row.is-open {
+  border-color: var(--sl-accent);
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.07);
+}
+
+.sl-row-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.15fr) minmax(130px, 1fr) minmax(150px, 1.45fr) auto auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.78rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--sl-ink);
+  font-family: inherit;
+}
+
+.sl-row-trigger:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: -2px;
+}
+
+.sl-row-translit {
   font-family: var(--sl-font-serif);
-  font-size: 1.12rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  color: var(--sl-ink);
+  line-height: 1.3;
+}
+
+.sl-row-greek {
+  font-family: var(--sl-font-greek);
+  font-size: 1rem;
+  color: var(--sl-accent);
+  line-height: 1.3;
+}
+
+.sl-row-literal {
+  font-size: 0.88rem;
+  color: var(--sl-ink-muted);
+  line-height: 1.35;
+}
+
+.sl-row-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--sl-ink-muted);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.sl-row.is-open .sl-row-chevron {
+  transform: rotate(180deg);
+  color: var(--sl-accent-dark);
+}
+
+.sl-row-panel {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--sl-border);
+  background: #fcfbf8;
+}
+
+.sl-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--sl-ink-muted);
+}
+
+.sl-row-phonetic {
+  margin-left: 0.25rem;
+  font-style: italic;
+}
+
+.sl-row-def {
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
   color: var(--sl-ink);
 }
 
-.sl-entry-greek {
-  font-family: var(--sl-font-greek);
-  font-size: 1.05rem;
-  color: var(--sl-accent);
-  margin-top: 0.1rem;
-}
-
-.sl-entry-badges {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-  flex-shrink: 0;
+.sl-row-nuance {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sl-ink-muted);
 }
 
 .sl-badge {
@@ -373,24 +423,6 @@ body {
   color: #6b5028;
 }
 
-.sl-entry-def {
-  margin: 0.25rem 0 0;
-  font-size: 0.93rem;
-  color: var(--sl-ink);
-}
-
-.sl-entry-extra {
-  margin-top: 0.35rem;
-  padding-top: 0.55rem;
-  border-top: 1px dashed var(--sl-border);
-  font-size: 0.83rem;
-  color: var(--sl-ink-muted);
-}
-
-.sl-entry-extra p {
-  margin: 0.2rem 0;
-}
-
 .sl-empty {
   text-align: center;
   padding: 2.5rem 1rem;
@@ -399,7 +431,6 @@ body {
   border-radius: var(--sl-radius);
 }
 
-/* Flashcard Overlay & Fullscreen */
 .sl-overlay {
   position: fixed;
   inset: 0;
@@ -503,7 +534,6 @@ body {
   padding: 0.32rem 0.65rem;
 }
 
-/* 3D Flip Card Stage */
 .sl-stage-area {
   flex: 1;
   display: flex;
@@ -638,7 +668,6 @@ body {
   gap: 0.6rem;
 }
 
-/* Install Modal & Toast */
 .sl-modal {
   border: 1px solid var(--sl-border);
   border-radius: 16px;
@@ -741,6 +770,32 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   max-width: 90vw;
   text-align: center;
+}
+
+@media (max-width: 780px) {
+  .sl-row-trigger {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.35rem 0.65rem;
+  }
+  .sl-row-translit {
+    grid-column: 1;
+  }
+  .sl-row-greek {
+    grid-column: 1;
+    font-size: 0.94rem;
+  }
+  .sl-row-literal {
+    grid-column: 1 / -1;
+    font-size: 0.83rem;
+  }
+  .sl-row-trigger .sl-audio-btn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .sl-row-chevron {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
 }
 
 @media (max-width: 520px) {
