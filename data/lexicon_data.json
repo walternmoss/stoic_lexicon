@@ -1203,7 +1203,7 @@
       "literal": "Love of fate",
       "cardDef": "Affirming or embracing whatever unfolds—welcoming events as part of the rational whole rather than resenting reality.",
       "fullDef": "A concise post-Stoic catchphrase summarizing Stoic alignment with Fate (heimarmenē) and Providence (pronoia): welcoming whatever unfolds as part of the whole.",
-      "nuance": "Not an ancient Stoic coinages—famously formulated by Nietzsche—and not a license for passivity when action is called for, but joyful acceptance of external outcomes."
+      "nuance": "Not an ancient Stoic coinage—famously formulated by Nietzsche—and not a license for passivity when action is called for, but joyful acceptance of external outcomes."
     },
     {
       "id": "techne-biou",
@@ -1312,6 +1312,3 @@
     }
   ]
 }
-```[cite: 1]
-
-*(Quick catch on a small typo in the `amor-fati` nuance line: `"coinages"`—easy fix to `"coinage"` when you drop it into the repo.)*
