@@ -174,8 +174,8 @@ body {
 }
 
 .sl-audio-btn-sm {
-  padding: 0.34rem 0.72rem;
-  font-size: 0.78rem;
+  padding: 0.36rem 0.78rem;
+  font-size: 0.8rem;
 }
 
 .sl-main {
@@ -289,7 +289,7 @@ body {
   color: var(--sl-ink-muted);
 }
 
-/* Option 1: Fixed leading Pronounce column + clean 2-line term block + fixed right chevron */
+/* Lexicon Rows: Leading Pronounce + 2-line term block + Expand/Collapse toggle */
 .sl-lexicon-list {
   display: flex;
   flex-direction: column;
@@ -322,8 +322,13 @@ body {
   padding: 0.82rem 1rem;
 }
 
-.sl-row-expand-btn {
-  display: contents;
+.sl-row-text-btn {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0;
   background: transparent;
   border: none;
   text-align: left;
@@ -332,18 +337,10 @@ body {
   font-family: inherit;
 }
 
-.sl-row-expand-btn:focus-visible .sl-row-main {
+.sl-row-text-btn:focus-visible {
   outline: 2px solid var(--sl-accent);
   outline-offset: 4px;
   border-radius: 6px;
-}
-
-.sl-row-main {
-  grid-column: 2;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
 }
 
 .sl-row-head-line {
@@ -379,22 +376,39 @@ body {
   line-height: 1.35;
 }
 
-.sl-row-chevron {
+.sl-row-toggle-btn {
   grid-column: 3;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+  color: var(--sl-ink);
+  font-family: var(--sl-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
   flex-shrink: 0;
-  font-size: 0.92rem;
-  color: var(--sl-ink-muted);
-  transition: transform 0.2s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.sl-row.is-open .sl-row-chevron {
-  transform: rotate(180deg);
+.sl-row-toggle-btn:hover {
+  background: var(--sl-surface-alt);
+  border-color: #c5beb1;
+}
+
+.sl-row.is-open .sl-row-toggle-btn {
+  background: var(--sl-accent-soft);
+  border-color: #b7c9c1;
   color: var(--sl-accent-dark);
+}
+
+.sl-row-arrow {
+  font-size: 0.9rem;
+  line-height: 1;
 }
 
 .sl-row-panel {
@@ -817,6 +831,10 @@ body {
   }
   .sl-row-literal {
     font-size: 0.85rem;
+  }
+  .sl-row-toggle-btn {
+    padding: 0.34rem 0.58rem;
+    font-size: 0.76rem;
   }
   .sl-deck-footer .sl-btn {
     padding: 0.65rem 0.5rem;

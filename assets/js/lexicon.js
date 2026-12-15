@@ -174,6 +174,8 @@
         const tierBadgeClass =
           term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
         const tierLabel = term.tier === "core" ? "Core" : "Expanded";
+        const toggleLabel = isOpen ? "Collapse" : "Expand";
+        const toggleArrow = isOpen ? "&#9652;" : "&#9662;";
 
         return `
           <article class="sl-row${isOpen ? " is-open" : ""}">
@@ -190,7 +192,7 @@
 
               <button
                 type="button"
-                class="sl-row-expand-btn"
+                class="sl-row-text-btn"
                 aria-expanded="${isOpen}"
                 data-expand-id="${escapeHtml(term.id)}"
               >
@@ -202,7 +204,16 @@
                   </span>
                   <span class="sl-row-literal">${escapeHtml(term.literal)}</span>
                 </span>
-                <span class="sl-row-chevron" aria-hidden="true">&#9662;</span>
+              </button>
+
+              <button
+                type="button"
+                class="sl-row-toggle-btn"
+                aria-expanded="${isOpen}"
+                data-expand-id="${escapeHtml(term.id)}"
+              >
+                <span>${toggleLabel}</span>
+                <span class="sl-row-arrow" aria-hidden="true">${toggleArrow}</span>
               </button>
             </div>
 
