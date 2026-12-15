@@ -167,15 +167,7 @@
 
         return `
           <article class="sl-row${isOpen ? " is-open" : ""}">
-            <button
-              type="button"
-              class="sl-row-trigger"
-              aria-expanded="${isOpen}"
-              data-expand-id="${escapeHtml(term.id)}"
-            >
-              <span class="sl-row-translit">${escapeHtml(term.transliteration)}</span>
-              <span class="sl-row-greek">${escapeHtml(term.greek)}</span>
-              <span class="sl-row-literal">${escapeHtml(term.literal)}</span>
+            <div class="sl-row-header">
               <button
                 type="button"
                 class="sl-audio-btn sl-audio-btn-sm"
@@ -185,8 +177,24 @@
               >
                 <span aria-hidden="true">&#9654;</span> Pronounce
               </button>
-              <span class="sl-row-chevron" aria-hidden="true">&#9662;</span>
-            </button>
+
+              <button
+                type="button"
+                class="sl-row-expand-btn"
+                aria-expanded="${isOpen}"
+                data-expand-id="${escapeHtml(term.id)}"
+              >
+                <span class="sl-row-main">
+                  <span class="sl-row-head-line">
+                    <span class="sl-row-translit">${escapeHtml(term.transliteration)}</span>
+                    <span class="sl-row-dot" aria-hidden="true">&middot;</span>
+                    <span class="sl-row-greek">${escapeHtml(term.greek)}</span>
+                  </span>
+                  <span class="sl-row-literal">${escapeHtml(term.literal)}</span>
+                </span>
+                <span class="sl-row-chevron" aria-hidden="true">&#9662;</span>
+              </button>
+            </div>
 
             <div class="sl-row-panel${isOpen ? "" : " hidden"}">
               <div class="sl-row-meta">
@@ -379,9 +387,9 @@
         playTermAudio(term, audioBtn);
         return;
       }
-      const trigger = e.target.closest("[data-expand-id]");
-      if (trigger) {
-        toggleRowExpand(trigger.dataset.expandId);
+      const expandBtn = e.target.closest("[data-expand-id]");
+      if (expandBtn) {
+        toggleRowExpand(expandBtn.dataset.expandId);
       }
     });
   }
