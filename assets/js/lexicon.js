@@ -133,8 +133,18 @@
     return true;
   }
 
+  function compareTermsAlpha(a, b) {
+    return String(a.transliteration || "").localeCompare(
+      String(b.transliteration || ""),
+      "en",
+      { sensitivity: "base" }
+    );
+  }
+
   function applyFilters() {
-    state.filteredTerms = state.allTerms.filter((t) => matchesFilters(t));
+    state.filteredTerms = state.allTerms
+      .filter((t) => matchesFilters(t))
+      .sort(compareTermsAlpha);
     if (els.deckCount) els.deckCount.textContent = state.filteredTerms.length;
     const scopeLabel =
       state.tier === "core"
@@ -225,7 +235,7 @@
     if (els.deckTierSelect) els.deckTierSelect.value = state.tier;
     state.deckTerms = state.filteredTerms.length
       ? [...state.filteredTerms]
-      : state.allTerms.filter((t) => t.tier === "core");
+      : state.allTerms.filter((t) => t.tier === "core").sort(compareTermsAlpha);
     state.cardIndex = 0;
     state.isFlipped = false;
     renderCard();
@@ -256,7 +266,7 @@
     applyFilters();
     state.deckTerms = state.filteredTerms.length
       ? [...state.filteredTerms]
-      : state.allTerms.filter((t) => (newTier === "all" ? true : t.tier === newTier));
+      : state.allTerms.filter((t) => (newTier === "all" ? true : t.tier === newTier)).sort(compareTermsAlpha);
     state.cardIndex = 0;
     state.isFlipped = false;
     renderCard();
