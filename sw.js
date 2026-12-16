@@ -1,5 +1,5 @@
 /* Service Worker for walternmoss/stoic_lexicon */
-const CACHE_NAME = "stoic_lexicon-v6";
+const CACHE_NAME = "stoic_lexicon-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,6 @@ const AUDIO_ASSETS = [
   "./audio/heimarmene.mp3",
   "./audio/syneimarmena.mp3",
   "./audio/sympatheia.mp3",
-  "./audio/lekton.mp3",
   "./audio/kosmos.mp3",
   "./audio/theos.mp3",
   "./audio/pronoia.mp3",
@@ -55,8 +54,9 @@ const AUDIO_ASSETS = [
   "./audio/soma.mp3",
   "./audio/hyle.mp3",
   "./audio/ekpyrosis.mp3",
-  "./audio/axioma.mp3",
   "./audio/ho-nomos-ho-koinos.mp3",
+  "./audio/lekton.mp3",
+  "./audio/axioma.mp3",
   "./audio/eudaimonia.mp3",
   "./audio/arete.mp3",
   "./audio/kalon.mp3",

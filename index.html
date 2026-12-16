@@ -1,699 +1,194 @@
-<div class="sl-domain-bar" role="group" aria-label="Philosophical domain">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stoic Lexicon &amp; Flashcards — stoic_lexicon</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <meta name="theme-color" content="#8bb3db" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Stoic Cards" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/lexicon.css" />
+</head>
+<body>
+  <header class="sl-header">
+    <div class="sl-container sl-header-inner">
+      <div>
+        <p class="sl-eyebrow" aria-hidden="true">&nbsp;</p>
+        <h1 class="sl-title">Stoic Lexicon</h1>
+        <p class="sl-subtitle">Essential Greek and Latin vocabulary for Stoic Philosophy—organized by domain and Core vs. Expanded scope.</p>
+      </div>
+      <div class="sl-header-actions">
+        <button type="button" id="sl-install-btn" class="sl-btn sl-btn-outline" title="Install Stoic Flashcards on your phone">
+          <img src="./assets/icons/icon.svg" alt="" class="sl-btn-owl" width="18" height="18" />
+          Install App
+        </button>
+        <button type="button" id="sl-open-deck-btn" class="sl-btn sl-btn-primary">
+          <span aria-hidden="true">&#9707;</span> Launch Flashcards (<span id="sl-deck-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sl-container sl-main">
+    <section class="sl-controls" aria-label="Lexicon filters">
+      <div class="sl-controls-top">
+        <div class="sl-tier-group" role="group" aria-label="Lexicon scope">
+          <button type="button" class="sl-pill is-active" data-tier="core" title="Terms whose Stoic meaning is lost in flat English translation">
+            Core Lexicon
+          </button>
+          <button type="button" class="sl-pill" data-tier="all">
+            All Terms <span class="sl-pill-hint">(Core + Expanded)</span>
+          </button>
+          <button type="button" class="sl-pill" data-tier="expanded">
+            Expanded Only
+          </button>
+        </div>
+
+        <div class="sl-search-wrap">
+          <label for="sl-search" class="sl-sr-only">Search terms or definitions</label>
+          <input type="search" id="sl-search" class="sl-search" placeholder="Search term, Greek, or meaning..." />
+        </div>
+      </div>
+
+      <div class="sl-domain-bar" role="group" aria-label="Philosophical domain">
         <button type="button" class="sl-domain-chip is-active" data-domain="all">All Domains</button>
         <button type="button" class="sl-domain-chip" data-domain="Logic">Logic</button>
         <button type="button" class="sl-domain-chip" data-domain="Physics">Physics</button>
         <button type="button" class="sl-domain-chip" data-domain="Ethics">Ethics</button>
         <button type="button" class="sl-domain-chip" data-domain="Practice">Practice</button>
       </div>
-```[cite: 46]
 
-### 2. `sw.js` (Bump cache to `stoic_lexicon-v7`)
-Update the `CACHE_NAME` line at the top of `sw.js` to:
-```javascript
-const CACHE_NAME = "stoic_lexicon-v7";
-```[cite: 45]
+      <div class="sl-meta-strip">
+        <span id="sl-results-summary">Showing 0 terms</span>
+        <span>Click any term to expand definition &amp; notes</span>
+      </div>
+    </section>
 
-### 3. `assets/css/lexicon.css` (Row layout + `Expand` / `Collapse` button styling)
-```css
-/* Lexicon Rows: Leading Pronounce + 2-line term block + Expand/Collapse toggle */
-.sl-lexicon-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
+    <div id="sl-empty-state" class="sl-empty hidden">
+      <p>No Stoic terms match your current search or domain filter.</p>
+      <button type="button" id="sl-reset-filters-btn" class="sl-btn sl-btn-outline">Reset Filters</button>
+    </div>
 
-.sl-row {
-  background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
+    <section id="sl-lexicon-list" class="sl-lexicon-list" aria-live="polite"></section>
+  </main>
 
-.sl-row:hover {
-  border-color: #c5beb1;
-  box-shadow: 0 3px 10px rgba(31, 36, 33, 0.05);
-}
+  <div id="sl-deck-overlay" class="sl-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sl-deck-title">
+    <div id="sl-deck-shell" class="sl-deck-shell">
+      <div class="sl-deck-topbar">
+        <div class="sl-deck-topbar-left">
+          <span id="sl-deck-title" class="sl-deck-label">Flashcards</span>
+          <span id="sl-card-counter" class="sl-counter-badge">1 / 1</span>
+        </div>
 
-.sl-row.is-open {
-  border-color: var(--sl-accent);
-  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.07);
-}
+        <div class="sl-deck-topbar-right">
+          <select id="sl-deck-tier-select" class="sl-select-compact" aria-label="Deck scope">
+            <option value="core">Core Deck</option>
+            <option value="all">Core + Expanded</option>
+            <option value="expanded">Expanded Only</option>
+          </select>
+          <button type="button" id="sl-shuffle-btn" class="sl-icon-btn" title="Shuffle deck" aria-label="Shuffle deck">Shuffle</button>
+          <button type="button" id="sl-fullscreen-btn" class="sl-icon-btn" title="Toggle full screen" aria-label="Toggle full screen">Full Screen</button>
+          <button type="button" id="sl-close-deck-btn" class="sl-icon-btn sl-close-btn" title="Close flashcards" aria-label="Close flashcards">&times;</button>
+        </div>
+      </div>
 
-.sl-row-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 0.9rem;
-  padding: 0.82rem 1rem;
-}
-
-.sl-row-text-btn {
-  grid-column: 2;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  padding: 0;
-  background: transparent;
-  border: none;
-  text-align: left;
-  cursor: pointer;
-  color: var(--sl-ink);
-  font-family: inherit;
-}
-
-.sl-row-text-btn:focus-visible {
-  outline: 2px solid var(--sl-accent);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-.sl-row-head-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.45rem;
-}
-
-.sl-row-translit {
-  font-family: var(--sl-font-serif);
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--sl-ink);
-  line-height: 1.3;
-}
-
-.sl-row-dot {
-  color: var(--sl-ink-muted);
-  font-size: 0.95rem;
-}
-
-.sl-row-greek {
-  font-family: var(--sl-font-greek);
-  font-size: 1.06rem;
-  color: var(--sl-accent);
-  line-height: 1.3;
-}
-
-.sl-row-literal {
-  font-size: 0.89rem;
-  color: var(--sl-ink-muted);
-  line-height: 1.35;
-}
-
-.sl-row-toggle-btn {
-  grid-column: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.72rem;
-  border-radius: 8px;
-  border: 1px solid var(--sl-border);
-  background: var(--sl-bg);
-  color: var(--sl-ink);
-  font-family: var(--sl-font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.sl-row-toggle-btn:hover {
-  background: var(--sl-surface-alt);
-  border-color: #c5beb1;
-}
-
-.sl-row.is-open .sl-row-toggle-btn {
-  background: var(--sl-accent-soft);
-  border-color: #b7c9c1;
-  color: var(--sl-accent-dark);
-}
-
-.sl-row-arrow {
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.sl-row-panel {
-  padding: 0.85rem 1rem 1rem;
-  border-top: 1px solid var(--sl-border);
-  background: #fcfbf8;
-}
-```[cite: 49]
-
-### 4. `assets/js/lexicon.js` (Alphabetical sort + `Expand ▾` / `Collapse ▴` button)
-```javascript
-(() => {
-  const DATA_URL = "./data/lexicon_data.json";
-
-  const state = {
-    allTerms: [],
-    filteredTerms: [],
-    deckTerms: [],
-    expandedIds: new Set(),
-    tier: "core",
-    domain: "all",
-    query: "",
-    cardIndex: 0,
-    isFlipped: false,
-    isFullscreen: false
-  };
-
-  let activeAudio = null;
-  let deferredInstallPrompt = null;
-  let toastTimer = null;
-
-  const els = {
-    list: document.getElementById("sl-lexicon-list"),
-    empty: document.getElementById("sl-empty-state"),
-    resultsSummary: document.getElementById("sl-results-summary"),
-    deckCount: document.getElementById("sl-deck-count"),
-    search: document.getElementById("sl-search"),
-    tierPills: document.querySelectorAll(".sl-pill"),
-    domainChips: document.querySelectorAll(".sl-domain-chip"),
-    resetBtn: document.getElementById("sl-reset-filters-btn"),
-    openDeckBtn: document.getElementById("sl-open-deck-btn"),
-    overlay: document.getElementById("sl-deck-overlay"),
-    shell: document.getElementById("sl-deck-shell"),
-    closeDeckBtn: document.getElementById("sl-close-deck-btn"),
-    deckTierSelect: document.getElementById("sl-deck-tier-select"),
-    shuffleBtn: document.getElementById("sl-shuffle-btn"),
-    fullscreenBtn: document.getElementById("sl-fullscreen-btn"),
-    card: document.getElementById("sl-flashcard"),
-    cardCounter: document.getElementById("sl-card-counter"),
-    cardDomain: document.getElementById("sl-card-domain"),
-    cardTier: document.getElementById("sl-card-tier"),
-    cardTranslit: document.getElementById("sl-card-translit"),
-    cardGreek: document.getElementById("sl-card-greek"),
-    cardAudioBtn: document.getElementById("sl-card-audio-btn"),
-    backAudioBtn: document.getElementById("sl-back-audio-btn"),
-    backTranslit: document.getElementById("sl-back-translit"),
-    backGreek: document.getElementById("sl-back-greek"),
-    cardDef: document.getElementById("sl-card-def"),
-    prevBtn: document.getElementById("sl-prev-btn"),
-    flipBtn: document.getElementById("sl-flip-btn"),
-    nextBtn: document.getElementById("sl-next-btn"),
-    installBtn: document.getElementById("sl-install-btn"),
-    installModal: document.getElementById("sl-install-modal"),
-    installCloseBtn: document.getElementById("sl-install-close-btn"),
-    nativeInstallBox: document.getElementById("sl-native-install-box"),
-    nativeInstallTrigger: document.getElementById("sl-native-install-trigger"),
-    toast: document.getElementById("sl-toast")
-  };
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function showToast(msg) {
-    if (!els.toast) return;
-    els.toast.textContent = msg;
-    els.toast.classList.remove("hidden");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      els.toast.classList.add("hidden");
-    }, 3200);
-  }
-
-  function stopAudio() {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio.currentTime = 0;
-      activeAudio = null;
-    }
-    document.querySelectorAll(".sl-audio-btn.is-playing").forEach((btn) => {
-      btn.classList.remove("is-playing");
-    });
-  }
-
-  function playTermAudio(term, triggerBtn = null) {
-    if (!term || !term.audioFile) {
-      showToast(`Pronunciation guide: ${term ? term.pronunciation : "unavailable"}`);
-      return;
-    }
-    stopAudio();
-
-    const src = term.audioFile.startsWith("./") ? term.audioFile : `./${term.audioFile}`;
-    const audio = new Audio(src);
-    activeAudio = audio;
-
-    if (triggerBtn) triggerBtn.classList.add("is-playing");
-
-    audio.addEventListener("ended", () => {
-      if (triggerBtn) triggerBtn.classList.remove("is-playing");
-      activeAudio = null;
-    });
-
-    audio.addEventListener("error", () => {
-      if (triggerBtn) triggerBtn.classList.remove("is-playing");
-      activeAudio = null;
-      showToast(`Audio clip not rendered yet — Guide: ${term.pronunciation}`);
-    });
-
-    audio.play().catch(() => {
-      if (triggerBtn) triggerBtn.classList.remove("is-playing");
-      activeAudio = null;
-      showToast(`Audio clip not rendered yet — Guide: ${term.pronunciation}`);
-    });
-  }
-
-  function matchesFilters(term, tierOverride = state.tier) {
-    if (tierOverride !== "all" && term.tier !== tierOverride) return false;
-    if (state.domain !== "all" && term.domain !== state.domain) return false;
-    if (state.query) {
-      const q = state.query.toLowerCase();
-      const haystack = [
-        term.transliteration,
-        term.greek,
-        term.cardDef,
-        term.fullDef,
-        term.literal
-      ].join(" ").toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
-    return true;
-  }
-
-  function compareTermsAlpha(a, b) {
-    return String(a.transliteration || "").localeCompare(
-      String(b.transliteration || ""),
-      "en",
-      { sensitivity: "base" }
-    );
-  }
-
-  function applyFilters() {
-    state.filteredTerms = state.allTerms
-      .filter((t) => matchesFilters(t))
-      .sort(compareTermsAlpha);
-    if (els.deckCount) els.deckCount.textContent = state.filteredTerms.length;
-    const scopeLabel =
-      state.tier === "core"
-        ? "Core"
-        : state.tier === "expanded"
-        ? "Expanded"
-        : "Core + Expanded";
-    if (els.resultsSummary) {
-      els.resultsSummary.textContent = `Showing ${state.filteredTerms.length} ${scopeLabel} term${
-        state.filteredTerms.length === 1 ? "" : "s"
-      }`;
-    }
-    renderLexicon();
-  }
-
-  function renderLexicon() {
-    if (!state.filteredTerms.length) {
-      els.list.innerHTML = "";
-      els.empty.classList.remove("hidden");
-      return;
-    }
-    els.empty.classList.add("hidden");
-
-    els.list.innerHTML = state.filteredTerms
-      .map((term) => {
-        const isOpen = state.expandedIds.has(term.id);
-        const tierBadgeClass =
-          term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
-        const tierLabel = term.tier === "core" ? "Core" : "Expanded";
-        const toggleLabel = isOpen ? "Collapse" : "Expand";
-        const toggleArrow = isOpen ? "&#9652;" : "&#9662;";
-
-        return `
-          <article class="sl-row${isOpen ? " is-open" : ""}">
-            <div class="sl-row-header">
-              <button
-                type="button"
-                class="sl-audio-btn sl-audio-btn-sm"
-                data-audio-id="${escapeHtml(term.id)}"
-                title="Play pronunciation"
-                aria-label="Play pronunciation for ${escapeHtml(term.transliteration)}"
-              >
-                <span aria-hidden="true">&#9654;</span> Pronounce
-              </button>
-
-              <button
-                type="button"
-                class="sl-row-text-btn"
-                aria-expanded="${isOpen}"
-                data-expand-id="${escapeHtml(term.id)}"
-              >
-                <span class="sl-row-main">
-                  <span class="sl-row-head-line">
-                    <span class="sl-row-translit">${escapeHtml(term.transliteration)}</span>
-                    <span class="sl-row-dot" aria-hidden="true">&middot;</span>
-                    <span class="sl-row-greek">${escapeHtml(term.greek)}</span>
-                  </span>
-                  <span class="sl-row-literal">${escapeHtml(term.literal)}</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                class="sl-row-toggle-btn"
-                aria-expanded="${isOpen}"
-                data-expand-id="${escapeHtml(term.id)}"
-              >
-                <span>${toggleLabel}</span>
-                <span class="sl-row-arrow" aria-hidden="true">${toggleArrow}</span>
-              </button>
-            </div>
-
-            <div class="sl-row-panel${isOpen ? "" : " hidden"}">
-              <div class="sl-row-meta">
-                <span class="${tierBadgeClass}">${tierLabel}</span>
-                <span class="sl-badge">${escapeHtml(term.domain)}</span>
-                <span class="sl-row-phonetic">Guide: ${escapeHtml(term.pronunciation)}</span>
+      <div class="sl-stage-area">
+        <div id="sl-flashcard" class="sl-card" tabindex="0" role="button" aria-label="Flashcard. Tap to flip.">
+          <div class="sl-card-inner">
+            <div class="sl-card-face sl-card-front">
+              <div class="sl-card-badges">
+                <span id="sl-card-domain" class="sl-badge">Domain</span>
+                <span id="sl-card-tier" class="sl-badge sl-badge-tier">Core</span>
               </div>
-              <p class="sl-row-def">${escapeHtml(term.fullDef)}</p>
-              <p class="sl-row-nuance"><strong>Stoic Nuance:</strong> ${escapeHtml(term.nuance)}</p>
+              <div class="sl-card-center">
+                <div id="sl-card-translit" class="sl-card-translit"></div>
+                <div id="sl-card-greek" class="sl-card-greek"></div>
+                <div class="sl-card-audio-wrap">
+                  <button type="button" id="sl-card-audio-btn" class="sl-audio-btn" title="Play pronunciation" aria-label="Play pronunciation">
+                    <span class="sl-audio-icon" aria-hidden="true">&#9654;</span>
+                    <span id="sl-card-audio-label">Pronounce</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sl-card-hint">Tap card to flip &middot; Swipe left or right</div>
             </div>
-          </article>
-        `;
-      })
-      .join("");
-  }
 
-  function toggleRowExpand(termId) {
-    if (state.expandedIds.has(termId)) {
-      state.expandedIds.delete(termId);
-    } else {
-      state.expandedIds.add(termId);
-    }
-    renderLexicon();
-  }
+            <div class="sl-card-face sl-card-back">
+              <div class="sl-card-back-header">
+                <div>
+                  <span id="sl-back-translit" class="sl-back-translit"></span>
+                  <span id="sl-back-greek" class="sl-back-greek"></span>
+                </div>
+                <button type="button" id="sl-back-audio-btn" class="sl-audio-btn sl-audio-btn-sm" title="Play pronunciation" aria-label="Play pronunciation">
+                  <span class="sl-audio-icon" aria-hidden="true">&#9654;</span> Listen
+                </button>
+              </div>
+              <div class="sl-card-center">
+                <p id="sl-card-def" class="sl-card-def"></p>
+              </div>
+              <div class="sl-card-hint">Tap card to flip back</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  function openDeck() {
-    if (!els.overlay || !els.card) return;
-    if (els.deckTierSelect) els.deckTierSelect.value = state.tier;
-    state.deckTerms = state.filteredTerms.length
-      ? [...state.filteredTerms]
-      : state.allTerms.filter((t) => t.tier === "core").sort(compareTermsAlpha);
-    state.cardIndex = 0;
-    state.isFlipped = false;
-    renderCard();
-    els.overlay.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-    els.card.focus();
-  }
+      <div class="sl-deck-footer">
+        <button type="button" id="sl-prev-btn" class="sl-btn sl-btn-outline">&larr; Previous</button>
+        <button type="button" id="sl-flip-btn" class="sl-btn sl-btn-primary">Flip Card</button>
+        <button type="button" id="sl-next-btn" class="sl-btn sl-btn-outline">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
 
-  function closeDeck() {
-    if (!els.overlay) return;
-    stopAudio();
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    }
-    state.isFullscreen = false;
-    els.overlay.classList.remove("is-fullscreen");
-    if (els.fullscreenBtn) els.fullscreenBtn.textContent = "Full Screen";
-    els.overlay.classList.add("hidden");
-    document.body.style.overflow = "";
-  }
+  <dialog id="sl-install-modal" class="sl-modal">
+    <div class="sl-modal-inner">
+      <div class="sl-modal-head">
+        <div class="sl-modal-title-row">
+          <img src="./assets/icons/icon.svg" alt="Stoic Flashcards Owl Icon" width="44" height="44" class="sl-modal-owl" />
+          <div>
+            <h3>Install Stoic Flashcards</h3>
+            <p class="sl-modal-sub">Save as an offline phone app</p>
+          </div>
+        </div>
+        <button type="button" id="sl-install-close-btn" class="sl-icon-btn sl-close-btn" aria-label="Close">&times;</button>
+      </div>
 
-  function updateDeckScope(newTier) {
-    stopAudio();
-    state.tier = newTier;
-    els.tierPills.forEach((pill) => {
-      pill.classList.toggle("is-active", pill.dataset.tier === newTier);
-    });
-    applyFilters();
-    state.deckTerms = state.filteredTerms.length
-      ? [...state.filteredTerms]
-      : state.allTerms.filter((t) => (newTier === "all" ? true : t.tier === newTier)).sort(compareTermsAlpha);
-    state.cardIndex = 0;
-    state.isFlipped = false;
-    renderCard();
-  }
+      <div id="sl-native-install-box" class="sl-native-install hidden">
+        <p>Your browser supports one-tap installation for full-screen offline study:</p>
+        <button type="button" id="sl-native-install-trigger" class="sl-btn sl-btn-primary">Add Stoic Flashcards Now</button>
+      </div>
 
-  function shuffleDeck() {
-    stopAudio();
-    for (let i = state.deckTerms.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [state.deckTerms[i], state.deckTerms[j]] = [state.deckTerms[j], state.deckTerms[i]];
-    }
-    state.cardIndex = 0;
-    state.isFlipped = false;
-    renderCard();
-  }
+      <div class="sl-install-steps">
+        <div class="sl-step-card">
+          <strong>iPhone &amp; iPad (Safari)</strong>
+          <ol>
+            <li>Open this page in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> icon in the toolbar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+          </ol>
+        </div>
+        <div class="sl-step-card">
+          <strong>Android (Chrome)</strong>
+          <ol>
+            <li>Tap the <strong>three-dot menu</strong> in the top-right corner.</li>
+            <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
-  function renderCard() {
-    if (!state.deckTerms.length || !els.card) return;
-    const term = state.deckTerms[state.cardIndex];
-    els.card.classList.toggle("is-flipped", state.isFlipped);
-    if (els.cardCounter) els.cardCounter.textContent = `${state.cardIndex + 1} / ${state.deckTerms.length}`;
-    if (els.cardDomain) els.cardDomain.textContent = term.domain;
-    if (els.cardTier) {
-      els.cardTier.textContent = term.tier === "core" ? "Core" : "Expanded";
-      els.cardTier.className =
-        term.tier === "core" ? "sl-badge sl-badge-core" : "sl-badge sl-badge-expanded";
-    }
+  <div id="sl-toast" class="sl-toast hidden" role="status" aria-live="polite"></div>
 
-    if (els.cardTranslit) els.cardTranslit.textContent = term.transliteration;
-    if (els.cardGreek) els.cardGreek.textContent = term.greek;
-
-    if (els.backTranslit) els.backTranslit.textContent = term.transliteration;
-    if (els.backGreek) els.backGreek.textContent = term.greek;
-    if (els.cardDef) els.cardDef.textContent = term.cardDef;
-  }
-
-  function flipCard() {
-    if (!els.card) return;
-    state.isFlipped = !state.isFlipped;
-    els.card.classList.toggle("is-flipped", state.isFlipped);
-  }
-
-  function nextCard() {
-    if (!state.deckTerms.length) return;
-    stopAudio();
-    state.cardIndex = (state.cardIndex + 1) % state.deckTerms.length;
-    state.isFlipped = false;
-    renderCard();
-  }
-
-  function prevCard() {
-    if (!state.deckTerms.length) return;
-    stopAudio();
-    state.cardIndex = (state.cardIndex - 1 + state.deckTerms.length) % state.deckTerms.length;
-    state.isFlipped = false;
-    renderCard();
-  }
-
-  function toggleFullscreen() {
-    if (!els.overlay || !els.shell) return;
-    const wantsFullscreen = !state.isFullscreen;
-    state.isFullscreen = wantsFullscreen;
-    els.overlay.classList.toggle("is-fullscreen", wantsFullscreen);
-    if (els.fullscreenBtn) {
-      els.fullscreenBtn.textContent = wantsFullscreen ? "Exit Full Screen" : "Full Screen";
-    }
-
-    if (wantsFullscreen && els.shell.requestFullscreen && !document.fullscreenElement) {
-      els.shell.requestFullscreen().catch(() => {});
-    } else if (!wantsFullscreen && document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let swiped = false;
-
-  if (els.card) {
-    els.card.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      swiped = false;
-    }, { passive: true });
-
-    els.card.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiped = true;
-        if (dx < 0) nextCard();
-        else prevCard();
-      }
-    }, { passive: true });
-
-    els.card.addEventListener("click", (e) => {
-      if (e.target.closest(".sl-audio-btn")) return;
-      if (swiped) {
-        swiped = false;
-        return;
-      }
-      flipCard();
-    });
-  }
-
-  if (els.cardAudioBtn) {
-    els.cardAudioBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      playTermAudio(state.deckTerms[state.cardIndex], els.cardAudioBtn);
-    });
-  }
-
-  if (els.backAudioBtn) {
-    els.backAudioBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      playTermAudio(state.deckTerms[state.cardIndex], els.backAudioBtn);
-    });
-  }
-
-  if (els.list) {
-    els.list.addEventListener("click", (e) => {
-      const audioBtn = e.target.closest("[data-audio-id]");
-      if (audioBtn) {
-        e.stopPropagation();
-        const term = state.allTerms.find((t) => t.id === audioBtn.dataset.audioId);
-        playTermAudio(term, audioBtn);
-        return;
-      }
-      const expandBtn = e.target.closest("[data-expand-id]");
-      if (expandBtn) {
-        toggleRowExpand(expandBtn.dataset.expandId);
-      }
-    });
-  }
-
-  els.tierPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      state.tier = pill.dataset.tier;
-      els.tierPills.forEach((p) => p.classList.toggle("is-active", p === pill));
-      applyFilters();
-    });
-  });
-
-  els.domainChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.domain = chip.dataset.domain;
-      els.domainChips.forEach((c) => c.classList.toggle("is-active", c === chip));
-      applyFilters();
-    });
-  });
-
-  if (els.search) {
-    els.search.addEventListener("input", (e) => {
-      state.query = e.target.value.trim();
-      applyFilters();
-    });
-  }
-
-  if (els.resetBtn) {
-    els.resetBtn.addEventListener("click", () => {
-      state.tier = "core";
-      state.domain = "all";
-      state.query = "";
-      if (els.search) els.search.value = "";
-      els.tierPills.forEach((p) => p.classList.toggle("is-active", p.dataset.tier === "core"));
-      els.domainChips.forEach((c) => c.classList.toggle("is-active", c.dataset.domain === "all"));
-      applyFilters();
-    });
-  }
-
-  if (els.openDeckBtn) els.openDeckBtn.addEventListener("click", openDeck);
-  if (els.closeDeckBtn) els.closeDeckBtn.addEventListener("click", closeDeck);
-  if (els.deckTierSelect) els.deckTierSelect.addEventListener("change", (e) => updateDeckScope(e.target.value));
-  if (els.shuffleBtn) els.shuffleBtn.addEventListener("click", shuffleDeck);
-  if (els.fullscreenBtn) els.fullscreenBtn.addEventListener("click", toggleFullscreen);
-  if (els.flipBtn) els.flipBtn.addEventListener("click", flipCard);
-  if (els.nextBtn) els.nextBtn.addEventListener("click", nextCard);
-  if (els.prevBtn) els.prevBtn.addEventListener("click", prevCard);
-
-  if (els.overlay) {
-    els.overlay.addEventListener("click", (e) => {
-      if (e.target === els.overlay) closeDeck();
-    });
-  }
-
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && state.isFullscreen && els.overlay) {
-      state.isFullscreen = false;
-      els.overlay.classList.remove("is-fullscreen");
-      if (els.fullscreenBtn) els.fullscreenBtn.textContent = "Full Screen";
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (!els.overlay || els.overlay.classList.contains("hidden")) return;
-    if (e.key === "Escape") closeDeck();
-    else if (e.key === " " || e.key === "Enter") {
-      if (
-        document.activeElement !== els.closeDeckBtn &&
-        document.activeElement !== els.deckTierSelect &&
-        !document.activeElement.classList.contains("sl-audio-btn")
-      ) {
-        e.preventDefault();
-        flipCard();
-      }
-    } else if (e.key === "ArrowRight") nextCard();
-    else if (e.key === "ArrowLeft") prevCard();
-  });
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
-  }
-
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (els.nativeInstallBox) els.nativeInstallBox.classList.remove("hidden");
-  });
-
-  if (els.installBtn && els.installModal) {
-    els.installBtn.addEventListener("click", () => {
-      els.installModal.showModal();
-    });
-  }
-
-  if (els.installCloseBtn && els.installModal) {
-    els.installCloseBtn.addEventListener("click", () => {
-      els.installModal.close();
-    });
-  }
-
-  if (els.nativeInstallTrigger) {
-    els.nativeInstallTrigger.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      if (els.nativeInstallBox) els.nativeInstallBox.classList.add("hidden");
-      if (els.installModal) els.installModal.close();
-    });
-  }
-
-  fetch(DATA_URL)
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
-    .then((data) => {
-      state.allTerms = Array.isArray(data.terms) ? data.terms : [];
-      applyFilters();
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("mode") === "flashcards") {
-        openDeck();
-      }
-    })
-    .catch((err) => {
-      if (els.list) {
-        els.list.innerHTML = `<div class="sl-empty"><p>Could not load lexicon data (${escapeHtml(err.message)}). If opening locally, serve via a local HTTP server or GitHub Pages.</p></div>`;
-      }
-    });
-})();
-```[cite: 48]
-
-### Push When Ready
-Once `data/lexicon_data.json` is saved with the four domains (`Logic`, `Physics`, `Ethics`, `Practice`) and those edits are in place[cite: 43, 45, 46, 48, 49]:
-```bash
-git add index.html sw.js data/lexicon_data.json assets/css/lexicon.css assets/js/lexicon.js && git commit -m "Update lexicon domains to Logic, Physics, Ethics, and Practice" && git push origin main
+  <script src="./assets/js/lexicon.js"></script>
+</body>
+</html>
